@@ -123,7 +123,11 @@ jobs:
         working-directory: inferencex-e2e
         run: |
           set -eo pipefail
-          git show HEAD^1:inferencex-e2e/configs/agentx-harness-versions.yaml | python -m infx.workflows.check_harness_pins
+          # A base from before this file existed has no pins to compare, so use the PR's own.
+          versions=inferencex-e2e/configs/agentx-harness-versions.yaml
+          ref=HEAD^1
+          git cat-file -e "$ref:$versions" 2>/dev/null || ref=HEAD
+          git show "$ref:$versions" | python -m infx.workflows.check_harness_pins
 
       - name: Check CollectiveX coverage manifest
         if: matrix.tier == 'data' && matrix.shard == '1/2' && steps.change.outputs.code == 'true'
