@@ -375,7 +375,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.canary-select.outputs.canary-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: &pr-number ${{ github.event.pull_request.number }}
@@ -399,7 +399,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.canary-select.outputs.multi-node-canary-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -430,7 +430,7 @@ jobs:
             }}
         uses: $/.github/workflows/al-gate-prompts.yml
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             upload: true
 
@@ -451,7 +451,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).multi_node['1k1k'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with: &multi-node-inputs
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -480,7 +480,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).multi_node['8k1k'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with: *multi-node-inputs
 
     sweep-single-node-1k1k:
@@ -501,7 +501,7 @@ jobs:
             matrix:
                 config: ${{ fromJson((needs.canary-sweep.result == 'success' && needs.canary-select.outputs.remaining-search-space-config) || needs.setup.outputs.search-space-config).single_node['1k1k'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with: &single-node-inputs
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -529,7 +529,7 @@ jobs:
             matrix:
                 config: ${{ fromJson((needs.canary-sweep.result == 'success' && needs.canary-select.outputs.remaining-search-space-config) || needs.setup.outputs.search-space-config).single_node['8k1k'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with: *single-node-inputs
 
     sweep-agentic:
@@ -550,7 +550,7 @@ jobs:
             matrix:
                 config: ${{ fromJson((needs.canary-sweep.result == 'success' && needs.canary-select.outputs.remaining-search-space-config) || needs.setup.outputs.search-space-config).single_node['agentic'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -582,7 +582,7 @@ jobs:
             matrix:
                 config: ${{ fromJson((needs.canary-sweep.result == 'success' && needs.canary-select.outputs.remaining-search-space-config) || needs.setup.outputs.search-space-config).single_node['video'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -611,7 +611,7 @@ jobs:
             matrix:
                 config: ${{ fromJson((needs.canary-multi-node-sweep.result == 'success' && needs.canary-select.outputs.remaining-search-space-config) || needs.setup.outputs.search-space-config).multi_node['agentic'] }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -662,7 +662,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).evals }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -694,7 +694,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).agentic_evals }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -727,7 +727,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).multinode_evals }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number
@@ -761,7 +761,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.setup.outputs.search-space-config).multinode_agentic_evals }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             pr-number: *pr-number

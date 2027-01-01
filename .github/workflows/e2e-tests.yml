@@ -97,7 +97,7 @@ on: # zizmor: ignore[concurrency-limits]
                 default: false
     workflow_call:
         secrets:
-          INFERENCEX_OFFICIAL_RO_HF_TOKEN:
+          HF_TOKEN:
             required: true
           ANTHROPIC_API_KEY:
             required: false
@@ -447,7 +447,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.multi-node-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
@@ -471,7 +471,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.multi-node-eval-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
@@ -498,7 +498,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.agentic-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             require-power: ${{ inputs.require-power }}
             config: ${{ toJSON(matrix.config) }}
@@ -523,7 +523,7 @@ jobs:
             }}
         uses: $/.github/workflows/al-gate-prompts.yml
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             upload: true
 
@@ -538,7 +538,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.agentic-eval-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
@@ -566,7 +566,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.multi-node-agentic-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
@@ -594,7 +594,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.multi-node-agentic-eval-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
@@ -624,7 +624,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.video-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             require-power: ${{ inputs.require-power }}
             config: ${{ toJSON(matrix.config) }}
@@ -672,7 +672,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.single-node-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             require-power: ${{ inputs.require-power }}
             config: ${{ toJSON(matrix.config) }}
@@ -694,7 +694,7 @@ jobs:
             matrix:
                 config: ${{ fromJson(needs.get-jobs.outputs.eval-config) }}
         secrets:
-            INFERENCEX_OFFICIAL_RO_HF_TOKEN: ${{ secrets.INFERENCEX_OFFICIAL_RO_HF_TOKEN }}
+            HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
             config: ${{ toJSON(matrix.config) }}
             klaud-run: ${{ inputs.klaud-run }}
