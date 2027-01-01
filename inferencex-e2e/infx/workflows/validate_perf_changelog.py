@@ -230,7 +230,13 @@ def validate_raw_change(base_raw: bytes, head_raw: bytes, additions: int, correc
 
 
 def validate_generated_config(
-    base_ref: str, head_ref: str, path: str, *, all_evals: bool = False, evals_only: bool = False
+    base_ref: str,
+    head_ref: str,
+    path: str,
+    *,
+    all_evals: bool = False,
+    evals_only: bool = False,
+    repository: str | None = None,
 ) -> None:
     """Run the same changelog processor used by sweep setup."""
     command = [sys.executable, "-P", "-m", "infx.matrix.plan", "--changelog-file", path]
@@ -239,6 +245,8 @@ def validate_generated_config(
         command.append("--all-evals")
     if evals_only:
         command.append("--evals-only")
+    if repository:
+        command += ["--repository", repository]
     result = subprocess.run(
         command,
         check=False,
@@ -256,13 +264,26 @@ def validate_generated_config(
 
 
 def validate_matrix_compatible_change(
-    base_ref: str, head_ref: str, path: str, *, all_evals: bool = False, evals_only: bool = False
+    base_ref: str,
+    head_ref: str,
+    path: str,
+    *,
+    all_evals: bool = False,
+    evals_only: bool = False,
+    repository: str | None = None,
 ) -> None:
     """Validate the final newline and the diff accepted by sweep setup."""
     head_raw = read_git_file(head_ref, path)
     if not head_raw.endswith(b"\n"):
         raise ChangelogValidationError(f"{path} at {head_ref} does not end with a newline")
-    validate_generated_config(base_ref, head_ref, path, all_evals=all_evals, evals_only=evals_only)
+    validate_generated_config(
+        base_ref,
+        head_ref,
+        path,
+        all_evals=all_evals,
+        evals_only=evals_only,
+        repository=repository,
+    )
 
 
 def main() -> int:
@@ -273,6 +294,10 @@ def main() -> int:
     parser.add_argument("--changelog-file", default="perf-changelog.yaml")
     parser.add_argument("--all-evals", action="store_true")
     parser.add_argument("--evals-only", action="store_true")
+    parser.add_argument(
+        "--repository",
+        help="Plan only entries whose pr-link is in this owner/name repository, as Merge Ingest does.",
+    )
     args = parser.parse_args()
 
     try:
@@ -282,6 +307,7 @@ def main() -> int:
             args.changelog_file,
             all_evals=args.all_evals,
             evals_only=args.evals_only,
+            repository=args.repository,
         )
     except ChangelogValidationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

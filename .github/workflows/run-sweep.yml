@@ -122,6 +122,8 @@ jobs:
                   PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
                   ALL_EVALS: ${{ contains(github.event.pull_request.labels.*.name, 'all-evals') }}
                   EVALS_ONLY: ${{ contains(github.event.pull_request.labels.*.name, 'evals-only') }}
+                  # A sync adds many upstream PRs' entries, which were never meant to share one sweep.
+                  UPSTREAM_SYNC: ${{ startsWith(github.head_ref, 'sync/upstream-') }}
               run: |
                   cd "$GITHUB_WORKSPACE/inferencex-e2e"
                   CMD=(
@@ -136,6 +138,9 @@ jobs:
                   fi
                   if [ "$EVALS_ONLY" = "true" ]; then
                       CMD+=(--evals-only)
+                  fi
+                  if [ "$UPSTREAM_SYNC" = "true" ]; then
+                      CMD+=(--repository "$GITHUB_REPOSITORY")
                   fi
                   "${CMD[@]}"
 
