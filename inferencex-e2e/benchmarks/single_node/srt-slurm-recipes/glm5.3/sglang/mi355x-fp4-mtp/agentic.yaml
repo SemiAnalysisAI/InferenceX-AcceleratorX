@@ -15,7 +15,6 @@ base:
   roles:
     agg:
       nodes: 1
-      workers: 1
       args:
         served-model-name: amd/GLM-5.3-Quark-MXFP4-AttnFP8
         trust-remote-code: true
@@ -55,7 +54,6 @@ base:
 override_tp4_c4_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -71,11 +69,12 @@ override_tp4_c4_hicache:
     env:
       CONC: '4'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c8_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -89,11 +88,12 @@ override_tp4_c8_hicache:
     env:
       CONC: '8'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c10_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -107,11 +107,12 @@ override_tp4_c10_hicache:
     env:
       CONC: '10'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c12_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -125,11 +126,12 @@ override_tp4_c12_hicache:
     env:
       CONC: '12'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c14_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -143,11 +145,12 @@ override_tp4_c14_hicache:
     env:
       CONC: '14'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c16_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -161,11 +164,12 @@ override_tp4_c16_hicache:
     env:
       CONC: '16'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp4_c20_hicache:
   roles:
     agg:
-      gpus: 4
       args:
         tensor-parallel-size: 4
         expert-parallel-size: 4
@@ -179,16 +183,25 @@ override_tp4_c20_hicache:
     env:
       CONC: '20'
       KV_OFFLOADING: dram
+      # hicache-size on each of the four ranks.
+      KV_OFFLOAD_DRAM_SIZE: '720GB'
 
 override_tp8_c1:
   roles:
     agg:
-      gpus: 8
       args:
         tensor-parallel-size: 8
         expert-parallel-size: 1
-        max-running-requests: 2
-        cuda-graph-max-bs-decode: 2
+        # The gfx950 monokernel serves verify steps of one or two running requests (4 or 8 rows).
+        # Its NextN draft's row-table Triton kernel (tl.arange) needs a power-of-two draft
+        # width, so MTP runs 3/1/4 here (5/1/6 fails to compile), and the monokernel
+        # accepts only the aiter/auto MoE runner.
+        enable-amd-monokernel: true
+        speculative-num-steps: 3
+        speculative-num-draft-tokens: 4
+        moe-runner-backend: auto
+        max-running-requests: 80
+        cuda-graph-max-bs-decode: 80
   benchmark:
     env:
       CONC: '1'
@@ -197,12 +210,19 @@ override_tp8_c1:
 override_tp8_c2:
   roles:
     agg:
-      gpus: 8
       args:
         tensor-parallel-size: 8
         expert-parallel-size: 1
-        max-running-requests: 4
-        cuda-graph-max-bs-decode: 4
+        # The gfx950 monokernel serves verify steps of one or two running requests (4 or 8 rows).
+        # Its NextN draft's row-table Triton kernel (tl.arange) needs a power-of-two draft
+        # width, so MTP runs 3/1/4 here (5/1/6 fails to compile), and the monokernel
+        # accepts only the aiter/auto MoE runner.
+        enable-amd-monokernel: true
+        speculative-num-steps: 3
+        speculative-num-draft-tokens: 4
+        moe-runner-backend: auto
+        max-running-requests: 80
+        cuda-graph-max-bs-decode: 80
   benchmark:
     env:
       CONC: '2'
@@ -211,12 +231,19 @@ override_tp8_c2:
 override_tp8_c4:
   roles:
     agg:
-      gpus: 8
       args:
         tensor-parallel-size: 8
         expert-parallel-size: 1
-        max-running-requests: 8
-        cuda-graph-max-bs-decode: 8
+        # The gfx950 monokernel serves verify steps of one or two running requests (4 or 8 rows).
+        # Its NextN draft's row-table Triton kernel (tl.arange) needs a power-of-two draft
+        # width, so MTP runs 3/1/4 here (5/1/6 fails to compile), and the monokernel
+        # accepts only the aiter/auto MoE runner.
+        enable-amd-monokernel: true
+        speculative-num-steps: 3
+        speculative-num-draft-tokens: 4
+        moe-runner-backend: auto
+        max-running-requests: 80
+        cuda-graph-max-bs-decode: 80
   benchmark:
     env:
       CONC: '4'
