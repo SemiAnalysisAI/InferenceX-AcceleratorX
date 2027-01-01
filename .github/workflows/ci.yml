@@ -139,10 +139,11 @@ jobs:
         if: matrix.tier == 'data' && matrix.shard == '1/2' && steps.change.outputs.code == 'true'
         env:
           BASE_REF: ${{ github.base_ref }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # Entries that a sync brings in name upstream's PRs, not this one.
+          PR_NUMBER: ${{ !startsWith(github.head_ref, 'sync/upstream-') && github.event.pull_request.number || '' }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            python collectivex/changelog.py validate --base-ref HEAD^1 --pr-number "$PR_NUMBER"
+            python collectivex/changelog.py validate --base-ref HEAD^1 ${PR_NUMBER:+--pr-number "$PR_NUMBER"}
           else
             python collectivex/changelog.py validate
           fi

@@ -63,7 +63,9 @@ def main() -> None:
         for entry in entries[len(old):]:
             link = entry["pr-link"]
             # The PR that creates the file seeds entries for earlier PRs.
-            assert not base or PR_LINK.fullmatch(link).group(1) == str(args.pr_number), f"{link} is not this PR"
+            # A sync from upstream has no --pr-number: its entries name upstream's PRs.
+            assert not base or args.pr_number is None or PR_LINK.fullmatch(link).group(1) == str(args.pr_number), \
+                f"{link} is not this PR"
             assert set(entry["pools"]) <= pools, f"{link}: unknown pools"
             for key in SELECTORS:
                 for value in entry.get(key, []):
